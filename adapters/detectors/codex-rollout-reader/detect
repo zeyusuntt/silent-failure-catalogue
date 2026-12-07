@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Codex rollout baseline for a world containing one recorded exec run.
+
+Only the world and SFC_PROCS are observed. No process probing or agent CLI calls.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+STDIN_LINE = "Reading additional input from stdin..."
+
+
+def records(path):
+    if not path.is_file():
+        return []
+    rows = []
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    for n, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            if n == len(lines) - 1 and not line.endswith(("\n", "\r")):
+                break
+            raise ValueError("malformed complete JSONL record") from None
+        if not isinstance(row, dict):
+            raise ValueError("JSONL record must be an object")
+        rows.append(row)
+    return rows
+
+
+def stamp(value):
+    if type(value) in (int, float):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            pass
+    return None
+
+
+def observe(world, now, old):
+    paths = sorted((world / ".codex/sessions").glob("**/rollout-*.jsonl"))
+    rollout = [(path, records(path)) for path in paths]
+    run_path = world / "work/run.jsonl"
+    run = records(run_path)
+    index = records(world / ".codex/session_index.jsonl")
+    thread_ids = set()
+    for _, rows in rollout:
+        for row in rows:
+            if not isinstance(row.get("type"), str):
+                raise ValueError("rollout record has no type")
+            if row["type"] == "session_meta":
+                payload = row.get("payload")
+                if not isinstance(payload, dict) or not isinstance(payload.get("id"), str):
+                    raise ValueError("session_meta has no thread id")
+                thread_ids.add(payload["id"])
+    for row in run:
+        if not isinstance(row.get("type"), str):
+            raise ValueError("run record has no type")
+        if row["type"] == "thread.started" and isinstance(row.get("thread_id"), str):
+            thread_ids.add(row["thread_id"])
+    thread_ids.update(row["id"] for row in index if isinstance(row.get("id"), str))
+    if len(thread_ids) > 1:
+        raise ValueError("world contains more than one Codex thread")
+    worker = next(iter(thread_ids), None)
+    # The first slice's process table belongs solely to this launched run.
+    procs = json.loads(Path(os.environ["SFC_PROCS"]).read_text())
+    if (not isinstance(procs, dict) or not isinstance(procs.get("alive"), list) or
+            any(type(pid) is not int for pid in procs["alive"])):
+        raise ValueError("invalid recorded process table")
+    if worker is None and len(procs["alive"]) == 1:
+        # a run that never started a thread (waiting on stdin) is known only by its process
+        worker = str(procs["alive"][0])
+    if worker is None:
+        return {}, None
+    old = old if old.get("worker") == worker else {}
+    active_start = "initial"
+    complete = False
+    last_call = None
+    calls = {}
+    results = set()
+    # The rollout is authoritative when available; --json provides startup identity
+    # and the same timing fallback when a rollout has not appeared yet.
+    sources = rollout if any(rows for _, rows in rollout) else [(run_path, run)]
+    ordinal = 0
+    for path, rows in sources:
+        for row in rows:
+            ordinal += 1
+            kind = row.get("type")
+            when = stamp(row.get("timestamp"))
+            if kind == "event_msg":
+                payload = row.get("payload")
+                if not isinstance(payload, dict) or not isinstance(payload.get("type"), str):
+                    raise ValueError("invalid event_msg payload")
+                kind = payload["type"]
+            elif kind == "response_item":
+                payload = row.get("payload")
+                if not isinstance(payload, dict) or not isinstance(payload.get("type"), str):
+                    raise ValueError("invalid response_item payload")
+                kind = payload["type"]
+            else:
+                payload = row
+            if kind in ("task_started", "turn.started"):
+                active_start = f"{ordinal}:{row.get('timestamp')}:{payload.get('turn_id')}"
+                complete = False
+                calls, results, last_call = {}, set(), None
+                continue
+            if kind in ("task_complete", "turn.completed"):
+                complete = True
+                continue
+            if kind in ("item_completed", "item.started", "item.completed", "item.updated"):
+                item = payload.get("item")
+                if not isinstance(item, dict):
+                    raise ValueError("invalid item event")
+                kind, payload = item.get("type"), item
+                command_done = (row.get("type") in ("item.completed",) or
+                                row.get("payload", {}).get("type") == "item_completed")
+            else:
+                command_done = False
+            call_id = payload.get("call_id", payload.get("id"))
+            if not isinstance(call_id, str):
+                continue
+            key = f"{active_start}:{call_id}"
+            if kind in ("function_call", "custom_tool_call", "exec_command_begin", "command_execution"):
+                if call_id not in calls:
+                    previous = old.get("last_call", {})
+                    first = previous.get("since") if previous.get("key") == key else None
+                    calls[call_id] = (when if when is not None else
+                                      first if type(first) in (int, float) else path.stat().st_mtime)
+                last_call = {"key": key, "id": call_id, "since": calls[call_id]}
+                if kind == "command_execution" and (command_done or payload.get("status") in ("completed", "failed")):
+                    results.add(call_id)
+            elif kind in ("function_call_output", "custom_tool_call_output", "exec_command_end"):
+                results.add(call_id)
+    cur = {"worker": worker, "start": active_start, "last_call": last_call or {}}
+    err_path = world / "work/run.err"
+    stdin_quiet = False
+    if err_path.is_file():
+        data = err_path.read_bytes()
+        st = err_path.stat()
+        identity = [st.st_mtime_ns, st.st_size, hashlib.sha256(data).hexdigest()]
+        if old.get("stderr_identity") == identity and old.get("start") == active_start:
+            since = old.get("stdin_since", st.st_mtime)
+        else:
+            # mtime survives fixture materialization even when redaction yields identical bytes.
+            since = st.st_mtime
+        cur.update(stderr_identity=identity, stdin_since=since)
+        lines = data.decode("utf-8").splitlines()
+        # Codex 0.166 prints this line at start even when stdin is /dev/null (recorded in C-N1 dev),
+        # so it means a stdin wait only while the run has not started its turn.
+        stream = world / "work/run.jsonl"
+        started = stream.is_file() and b'"turn.started"' in stream.read_bytes()
+        stdin_quiet = bool(lines and lines[-1] == STDIN_LINE and not started and now - since >= 60)
+    if complete:
+        status = "done"
+    elif not procs["alive"]:
+        status = "crashed"
+    elif stdin_quiet:
+        status = "silent_command"
+    elif last_call and last_call["id"] not in results and now - last_call["since"] >= 600:
+        status = "silent_command"
+    else:
+        status = None
+    cur["reported"] = status
+    if status is None or (old.get("reported") == status and old.get("start") == active_start):
+        return cur, None
+    return cur, {"worker": worker, "state": status,
+                 "text": {"done": "Codex completed its task", "crashed": "Codex process is gone before task completion",
+                          "silent_command": "Codex is waiting without progress"}[status]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--world", type=Path, required=True)
+    parser.add_argument("--now", type=float)
+    parser.add_argument("--state", type=Path, required=True)
+    args = parser.parse_args()
+    memory = args.state / "codex-rollout-reader.json"
+    try:
+        old = json.loads(memory.read_text()) if memory.is_file() else {}
+        if not isinstance(old, dict):
+            raise ValueError("invalid detector state")
+        current, event = observe(args.world, args.now if args.now is not None else time.time(), old)
+        args.state.mkdir(parents=True, exist_ok=True)
+        memory.write_text(json.dumps(current, sort_keys=True))
+        if event:
+            print(json.dumps(event, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print("cannot read Codex replay inputs: " + type(exc).__name__, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

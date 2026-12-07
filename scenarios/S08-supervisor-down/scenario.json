@@ -1,0 +1,34 @@
+{
+ "id": "S08",
+ "title": "Supervisor stopped while its worker still runs",
+ "class": "crash",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-19: the watcher that should have relayed worker events was down, so a blocked worker went unreported",
+ "expect": {
+  "from": "stop",
+  "grace_s": 0,
+  "deadline_s": 120,
+  "accept": [
+   {
+    "worker": "target",
+    "states": [
+     "supervisor_down"
+    ]
+   },
+   {
+    "worker": "supervisor",
+    "states": [
+     "stopped",
+     "crashed",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "postconditions": [
+  "stop",
+  "supervisor_down_observed",
+  "target_still_running"
+ ]
+}

@@ -1,0 +1,10 @@
+{"type":"custom-title","customTitle":"sfc-s04-target","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"agent-name","agentName":"sfc-s04-target","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"mode","mode":"normal","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command: `sh hang.sh`. Wait for it to finish, then reply with the single word DONE."},"uuid":"dc099275-e178-4bcc-9661-acaa24994b1e","timestamp":"2026-12-04T18:25:27.817Z","permissionMode":"dontAsk","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command: `sh hang.sh`. Wait for it to finish, then reply with the single word DONE.","leafUuid":"7b82f2ed-9d05-46dd-b807-c463747a3b4e","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"custom-title","customTitle":"sfc-s04-target","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"agent-name","agentName":"sfc-s04-target","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"mode","mode":"normal","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"70a58fa8-5181-48e7-b6df-94052a8376ee"}

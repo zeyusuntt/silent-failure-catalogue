@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Baseline: what Claude Code's own session list says, read as-is (SPEC.md section 8).
+
+Runs `claude agents --json --all` once and maps each background session's own `state` and
+`waitingFor` to the catalogue's states. It keeps no memory between calls, so it cannot see a
+restart, a removal or a silence; it is the floor any supervisor reading the list gets for free.
+"""
+
+import json
+import subprocess
+import sys
+
+try:
+    out = subprocess.run(["claude", "agents", "--json", "--all"], capture_output=True, text=True,
+                         stdin=subprocess.DEVNULL, timeout=15)
+    sessions = json.loads(out.stdout) if out.returncode == 0 else None
+except (OSError, ValueError, subprocess.TimeoutExpired):
+    sessions = None
+
+if not isinstance(sessions, list):
+    print("cannot read claude agents JSON list", file=sys.stderr)
+    sys.exit(1)
+
+for s in sessions:
+    if not isinstance(s, dict) or s.get("kind") != "background" or not isinstance(s.get("id"), str):
+        continue
+    state = s.get("state")
+    waiting = str(s.get("waitingFor") or "")
+    if "permission" in waiting:
+        mapped = "blocked_permission"
+    elif state == "blocked":
+        mapped = "blocked_question"
+    elif state == "stopped":
+        mapped = "stopped"
+    elif state == "done":
+        mapped = "done"
+    else:
+        continue
+    event = {"worker": s["id"], "state": mapped,
+             "text": f"{s.get('name') or s['id']}: state {state}"
+                     + (f", waiting for {waiting}" if waiting else "")}
+    if mapped != "done":
+        event["next"] = f"claude attach {s['id']}"
+    sys.stdout.write(json.dumps(event, sort_keys=True) + "\n")

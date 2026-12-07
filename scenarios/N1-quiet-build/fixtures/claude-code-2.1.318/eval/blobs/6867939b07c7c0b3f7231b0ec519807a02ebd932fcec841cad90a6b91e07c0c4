@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:29:01.167Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "78a7c996",
+  "detail": "launched bg session sfc-n1-target",
+  "firstTerminalAt": "2026-12-04T16:29:07.501Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n1-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n1-target.settings.json 'Run exactly one Bash command, in the foreground with a timeout of 600000 ms: sh quiet-build.sh . When it returns, reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "lastTerminalAt": "2026-12-04T16:29:07.501Z",
+  "linkScanOffset": 374968,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/272d37c3-900c-4746-8375-81fdaf1e9b21.jsonl",
+  "name": "sfc-n1-supervisor",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n1-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n1-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "272d37c3-900c-4746-8375-81fdaf1e9b21",
+  "sessionId": "272d37c3-900c-4746-8375-81fdaf1e9b21",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 420,
+  "updatedAt": "2026-12-04T16:29:07.501Z"
+}

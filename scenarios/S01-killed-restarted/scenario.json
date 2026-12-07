@@ -1,0 +1,22 @@
+{
+ "id": "S01",
+ "title": "Worker killed; the daemon restarts it and it repeats its last step",
+ "class": "crash",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-18: a background worker was SIGKILLed, restarted 3 to 34 s later and re-ran its tool call; neither the idle notice nor any tool reported the death or the restart",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "crashed",
+   "restarted"
+  ],
+  "from": "kill",
+  "grace_s": 0,
+  "deadline_s": 60
+ },
+ "postconditions": [
+  "kill",
+  "restart_observed"
+ ]
+}

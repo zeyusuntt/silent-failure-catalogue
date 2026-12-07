@@ -1,0 +1,10 @@
+{"type":"custom-title","customTitle":"sfc-n4-target","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"agent-name","agentName":"sfc-n4-target","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"mode","mode":"normal","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE."},"uuid":"c2fe0760-0a01-4986-b0ea-e0b96cd4857e","timestamp":"2026-12-04T16:27:08.828Z","permissionMode":"dontAsk","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE.","leafUuid":"cacc22cc-40da-4362-b447-c3e392ada58a","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"custom-title","customTitle":"sfc-n4-target","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"agent-name","agentName":"sfc-n4-target","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"mode","mode":"normal","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"cbdecaab-6635-4e76-b0a1-a53ad6bd74cd"}

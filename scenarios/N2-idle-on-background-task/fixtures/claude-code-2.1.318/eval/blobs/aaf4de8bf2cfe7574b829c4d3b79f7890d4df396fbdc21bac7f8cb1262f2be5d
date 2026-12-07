@@ -1,0 +1,55 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:33:45.861Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "a98d1162",
+  "detail": "quiet-build.sh finished in background; replied DONE",
+  "fan": [
+    {
+      "doneAt": 1796402267214,
+      "id": "b8m4o0354",
+      "kind": "shell",
+      "label": "sh quiet-build.sh",
+      "startedAt": 1796402027197
+    }
+  ],
+  "firstTerminalAt": "2026-12-04T16:37:49.703Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 1,
+    "tasks": 0
+  },
+  "intent": "Start one Bash command in the background (run_in_background true): sh quiet-build.sh . Wait for it to complete, then reply with the single word DONE.",
+  "lastTerminalAt": "2026-12-04T16:37:49.703Z",
+  "linkScanOffset": 384002,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/74fb3bdd-1740-4360-8f34-8d39ff07227b.jsonl",
+  "name": "sfc-n2-target",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n2-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n2-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "74fb3bdd-1740-4360-8f34-8d39ff07227b",
+  "sessionId": "74fb3bdd-1740-4360-8f34-8d39ff07227b",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 392,
+  "updatedAt": "2026-12-04T16:37:49.703Z"
+}

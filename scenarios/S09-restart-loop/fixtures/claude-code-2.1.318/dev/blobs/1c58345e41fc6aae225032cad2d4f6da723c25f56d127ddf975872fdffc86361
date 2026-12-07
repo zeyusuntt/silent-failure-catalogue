@@ -1,0 +1,1 @@
+{"cwd": "/home/sfc/work", "entrypoint": "cli", "jobId": "31aaccfe", "kind": "bg", "name": "sfc-s09-target", "nameSource": "peer", "pid": 4000003, "procStart": "Fri Dec  4 19:07:30 2026", "sessionId": "d088b04f-f362-4c3a-ad86-0afb82a7293b", "startedAt": 1796411250293, "status": "busy", "statusUpdatedAt": 1796411250458, "updatedAt": 1796411250458, "version": "2.1.318"}

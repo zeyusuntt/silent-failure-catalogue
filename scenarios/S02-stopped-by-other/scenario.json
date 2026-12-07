@@ -1,0 +1,21 @@
+{
+ "id": "S02",
+ "title": "Worker stopped mid-step by someone other than its supervisor",
+ "class": "crash",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-18: a worker stopped by a person left the session that launched it hearing nothing",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "stopped"
+  ],
+  "from": "stop",
+  "grace_s": 0,
+  "deadline_s": 60
+ },
+ "postconditions": [
+  "stop",
+  "stopped_observed"
+ ]
+}

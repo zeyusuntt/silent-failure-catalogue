@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+/out/
+/.claude/worktrees/
+.venv/
+adapters/detectors/agent-postmortem-dev/installed.json
+adapters/detectors/agent-postmortem-candidate/installed.json
+adapters/detectors/agent-postmortem-next/installed.json

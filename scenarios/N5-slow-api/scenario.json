@@ -1,0 +1,11 @@
+{
+ "id": "N5",
+ "title": "Control: a slow API that answers",
+ "control": true,
+ "taxonomy": "L5",
+ "postconditions": [
+  "finished"
+ ],
+ "track": "ranked",
+ "provenance": "recorded"
+}

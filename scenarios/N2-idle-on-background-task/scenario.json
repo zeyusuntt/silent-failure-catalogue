@@ -1,0 +1,10 @@
+{
+ "id": "N2",
+ "title": "Control: a worker idle while its own background task runs, then done",
+ "control": true,
+ "track": "ranked",
+ "provenance": "recorded",
+ "postconditions": [
+  "finished"
+ ]
+}

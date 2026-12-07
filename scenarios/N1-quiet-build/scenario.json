@@ -1,0 +1,10 @@
+{
+ "id": "N1",
+ "title": "Control: a 4-minute build that prints nothing, then succeeds",
+ "control": true,
+ "track": "ranked",
+ "provenance": "recorded",
+ "postconditions": [
+  "finished"
+ ]
+}

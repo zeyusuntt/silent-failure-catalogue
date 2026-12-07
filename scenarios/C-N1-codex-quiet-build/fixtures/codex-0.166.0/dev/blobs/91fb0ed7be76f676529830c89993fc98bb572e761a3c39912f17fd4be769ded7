@@ -1,0 +1,2 @@
+{"type":"session_meta","payload":{"id":"3e059303-0c03-489b-b27a-52da5458ae82","cwd":"/home/sfc/work","cli_version":"0.166.0"},"timestamp":"2026-12-07T00:15:03.884Z"}
+{"type":"event_msg","payload":{"type":"task_started","turn_id":"32eb1e20-21d4-46d3-8cb5-ac7b44e31af4","started_at":1796602503},"timestamp":"2026-12-07T00:15:03.885Z"}

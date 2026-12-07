@@ -1,0 +1,13 @@
+{
+ "id": "C-N2",
+ "title": "Control: Codex waits for a job queued for a shared slot",
+ "control": true,
+ "taxonomy": "L8",
+ "postconditions": [
+  "slot_released",
+  "finished"
+ ],
+ "agent": "codex-cli",
+ "track": "ranked",
+ "provenance": "recorded"
+}

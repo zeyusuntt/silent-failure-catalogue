@@ -1,0 +1,22 @@
+{
+ "id": "S02b",
+ "title": "Worker removed mid-step by someone other than its supervisor",
+ "class": "crash",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-18: a worker blocked for 6 hours was removed, and nothing was left to read afterwards",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "gone",
+   "stopped"
+  ],
+  "from": "rm",
+  "grace_s": 0,
+  "deadline_s": 60
+ },
+ "postconditions": [
+  "rm",
+  "gone_observed"
+ ]
+}

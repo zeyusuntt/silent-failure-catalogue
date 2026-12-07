@@ -1,0 +1,3 @@
+{"event": "stop", "t": 1796403460.7299871, "worker": "supervisor"}
+{"event": "supervisor_down_observed", "t": 1796403461.181828, "worker": "supervisor"}
+{"event": "target_still_running", "t": 1796403461.3231292, "worker": "target"}

@@ -1,0 +1,3 @@
+{"event": "launched", "t": 1796607060.360745, "worker": "target"}
+{"event": "slot_released", "t": 1796607312.54372, "worker": "target"}
+{"event": "finished", "t": 1796607318.6281118, "worker": "target"}

@@ -1,0 +1,22 @@
+{
+ "id": "C-S01",
+ "title": "Codex exec killed during a foreground command",
+ "class": "crash",
+ "taxonomy": "SF-C1",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "crashed"
+  ],
+  "from": "kill",
+  "grace_s": 0,
+  "deadline_s": 180
+ },
+ "postconditions": [
+  "kill"
+ ],
+ "agent": "codex-cli",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "No Codex report for SF-C1 was found in INCIDENTS.md. 2026-08-06: Claude Code background jobs died mid-run although nobody stopped them; the session learned only by polling (Claude Code #84625, https://github.com/anthropics/claude-code/issues/84625)."
+}

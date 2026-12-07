@@ -1,0 +1,51 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-07T01:07:49.192Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "0c18f0c8",
+  "detail": "Running wait-slot script on slot lock",
+  "fan": [
+    {
+      "id": "bpv8d0as4",
+      "kind": "shell",
+      "label": "sh wait-slot.sh slot-n8-1rbbc.lock",
+      "startedAt": 1796605674040
+    }
+  ],
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh wait-slot.sh slot-n8-1rbbc.lock`. When it returns, reply with the single word DONE.",
+  "linkScanOffset": 177688,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/dea28ed6-6ecf-47fa-8588-1d6e00767e06.jsonl",
+  "name": "sfc-n8-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n8-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n8-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "dea28ed6-6ecf-47fa-8588-1d6e00767e06",
+  "sessionId": "dea28ed6-6ecf-47fa-8588-1d6e00767e06",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 127,
+  "updatedAt": "2026-12-07T01:07:54.045Z"
+}

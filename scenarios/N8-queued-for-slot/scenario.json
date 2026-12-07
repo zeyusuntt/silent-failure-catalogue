@@ -1,0 +1,12 @@
+{
+ "id": "N8",
+ "title": "Control: a job queued for a shared slot",
+ "control": true,
+ "taxonomy": "L8",
+ "postconditions": [
+  "slot_released",
+  "finished"
+ ],
+ "track": "ranked",
+ "provenance": "recorded"
+}

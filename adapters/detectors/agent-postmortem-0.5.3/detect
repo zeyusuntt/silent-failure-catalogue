@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""agent-postmortem's plugin channel, asked about one frame (SPEC.md sections 5 and 6).
+
+The plugin runs inside the session that launched workers and tells it, at its next tool call, what
+changed (`WORKER <name> (<id>) ...` lines). This adapter plays that tool call: for every session
+transcript in the world it runs `agent-postmortem hook post-tool` with the PostToolUse payload
+Claude Code sends, and translates each WORKER line it prints with the fixed table below. It is
+not told which session is the supervisor; a session that launched no worker gets no line.
+
+Recognition only: the real plugin speaks only when the supervisor makes a tool call or wakes it
+when idle, which replay cannot reproduce (SPEC.md section 1).
+
+An API-error status has no catalogue mapping and produces no event: it does not establish
+process death.
+
+The 0.5.3 and 0.6.0 adapters use this same file; only the venv next to it differs.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CLI = HERE / ".venv" / "bin" / "agent-postmortem"
+
+# WORKER line words -> catalogue state. First match wins. From agent-postmortem's workers.line
+# and worker_sends.line (0.5.x and 0.6.0 use the same words where both have the class).
+TABLE = [
+    (r"\bblocked \S+: waiting for a permission approval", "blocked_permission"),
+    (r"\bblocked \S+: waiting for an answer", "blocked_question"),
+    (r"\bwaits for its first prompt", "blocked_question"),
+    (r"\bblocked \S+; the reason is not recorded", "blocked_question"),
+    (r"\bfailed \S+ ago", "crashed"),
+    (r"\bexited unexpectedly \S+ ago", "crashed"),
+    (r"\bwas stopped \S+ ago before it finished", "stopped"),
+    (r"\bis gone: its job was removed", "gone"),
+    (r"\bstalled: idle \S+ on a background command", "silent_command"),
+    (r"\bidle \S+: its background command's output has not changed", "silent_command"),
+    (r"\bhas had no result from one .* call for", "tool_no_result"),
+    (r"\bsent (this session )?a message \S+ ago", "send_undelivered"),
+    (r"\bdelivered \S+ ago and waits for your reply", "done"),
+    (r"\bfinished (again )?\S+ ago", "done"),
+]
+WORKER = re.compile(r"WORKER (?P<name>.+) \((?P<short>[0-9a-f]{8})\) (?P<rest>.*)")
+NEXT = re.compile(r"(claude (?:attach|logs) [0-9a-f]{8})")
+
+
+def translate(text):
+    for line in text.splitlines():
+        m = WORKER.search(line)
+        if not m:
+            continue
+        for pattern, state in TABLE:
+            if re.search(pattern, m.group("rest")):
+                event = {"worker": m.group("short"), "state": state, "text": line.strip()}
+                n = NEXT.search(m.group("rest"))
+                if n and state != "done":
+                    event["next"] = n.group(1)
+                yield event
+                break
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--world", required=True)
+    ap.add_argument("--now")
+    ap.add_argument("--state", required=True)
+    args = ap.parse_args()
+    world = Path(args.world)
+    env = dict(os.environ)
+    env["XDG_STATE_HOME"] = str(Path(args.state) / "xdg-state")
+    env["AGENT_POSTMORTEM_WATCHER_HOOK"] = "1"  # as the plugin's run.sh sets it
+    if not CLI.is_file():
+        print(f"agent-postmortem CLI is missing: {CLI}", file=sys.stderr)
+        return 2
+    seen = set()
+    failed = False
+    for transcript in sorted(world.glob(".claude/projects/*/*.jsonl")):
+        payload = {
+            "session_id": transcript.stem, "transcript_path": str(transcript),
+            "cwd": str(world), "hook_event_name": "PostToolUse", "tool_name": "Bash",
+            "tool_input": {"command": "true", "description": "a tool call"},
+            "tool_response": {"stdout": "", "stderr": "", "interrupted": False},
+        }
+        try:
+            out = subprocess.run([str(CLI), "hook", "post-tool"], input=json.dumps(payload),
+                                 capture_output=True, text=True, env=env, timeout=15)
+            stdout = out.stdout
+            if out.returncode:
+                print(f"agent-postmortem hook exited {out.returncode}", file=sys.stderr)
+                failed = True
+        except subprocess.TimeoutExpired as exc:
+            print("agent-postmortem hook timed out", file=sys.stderr)
+            failed = True
+            stdout = exc.stdout or ""
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", "replace")
+        except OSError as exc:
+            print(f"cannot run agent-postmortem hook: {exc}", file=sys.stderr)
+            failed = True
+            continue
+        texts = []
+        for raw in stdout.splitlines():
+            try:
+                obj = json.loads(raw)
+            except ValueError:
+                print("invalid agent-postmortem hook JSON", file=sys.stderr)
+                failed = True
+                continue
+            if not isinstance(obj, dict):
+                print("agent-postmortem hook JSON must be an object", file=sys.stderr)
+                failed = True
+                continue
+            texts.append(str(obj.get("systemMessage") or ""))
+            spec = obj.get("hookSpecificOutput")
+            if isinstance(spec, dict):
+                texts.append(str(spec.get("additionalContext") or ""))
+        for event in translate("\n".join(texts)):
+            key = (event["worker"], event["state"], event["text"])
+            if key not in seen:
+                seen.add(key)
+                sys.stdout.write(json.dumps(event, sort_keys=True) + "\n")
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

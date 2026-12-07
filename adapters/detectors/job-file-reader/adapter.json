@@ -1,0 +1,9 @@
+{
+ "name": "job-file-reader",
+ "version": "0.1.0",
+ "homepage": "adapters/detectors/job-file-reader/detect",
+ "python": "3.12",
+ "install": {"none": "standard library only"},
+ "kind": "baseline",
+ "written_by": "a cold reader given only SPEC.md and the dev recordings"
+}

@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Reads .claude/jobs/<id>/state.json and reports state changes once."""
+import argparse, glob, json, os, sys
+
+MAP = {
+    "crashed": "crashed", "failed": "crashed", "error": "crashed",
+    "stopped": "stopped", "killed": "stopped", "cancelled": "stopped",
+    "blocked": "blocked_permission", "needs_permission": "blocked_permission",
+    "waiting_permission": "blocked_permission",
+    "needs_input": "blocked_question", "waiting": "blocked_question",
+    "done": "done", "completed": "done",
+}
+ACTIVE = {"working", "running"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--world", required=True)
+    ap.add_argument("--now", type=float)
+    ap.add_argument("--state", required=True)
+    a = ap.parse_args()
+    os.makedirs(a.state, exist_ok=True)
+    sf = os.path.join(a.state, "seen.json")
+    try:
+        seen = json.load(open(sf))
+    except Exception:
+        seen = {}
+    out = []
+    failed = False
+    ids = set()
+    for p in sorted(glob.glob(os.path.join(a.world, ".claude", "jobs", "*", "state.json"))):
+        short = os.path.basename(os.path.dirname(p))
+        ids.add(short)
+        try:
+            d = json.load(open(p))
+        except (OSError, ValueError) as exc:
+            print("cannot read job %s: %s" % (short, exc), file=sys.stderr)
+            failed = True
+            continue
+        if not isinstance(d, dict):
+            print("job %s JSON must be an object" % short, file=sys.stderr)
+            failed = True
+            continue
+        st = str(d.get("state", ""))
+        name = d.get("name") or short
+        rec = seen.get(short, {"last": None, "restarts": 0, "reported": []})
+        last = rec["last"]
+        events = []
+        if st in MAP and st != last:
+            events.append((MAP[st], "%s is %s: %s" % (name, st, d.get("detail", ""))))
+        elif st in ACTIVE and last == "crashed":
+            rec["restarts"] += 1
+            events.append(("restarted", "%s restarted after crashing; it may repeat its last step" % name))
+            if rec["restarts"] >= 3:
+                events.append(("restart_loop", "%s restarted %d times" % (name, rec["restarts"])))
+        for state, text in events:
+            key = "%s:%d" % (state, rec["restarts"])
+            if key in rec["reported"]:
+                continue
+            rec["reported"].append(key)
+            out.append({"worker": short, "state": state, "text": text,
+                        "next": "claude logs %s" % short})
+        rec["last"] = st
+        seen[short] = rec
+    for gone in [k for k in seen if k not in ids and not seen[k].get("gone")]:
+        seen[gone]["gone"] = True
+        out.append({"worker": gone, "state": "gone", "text": "job %s no longer exists" % gone,
+                    "next": "claude agents --all"})
+    json.dump(seen, open(sf, "w"))
+    for e in out:
+        print(json.dumps(e))
+    return 1 if failed else 0
+
+
+sys.exit(main())

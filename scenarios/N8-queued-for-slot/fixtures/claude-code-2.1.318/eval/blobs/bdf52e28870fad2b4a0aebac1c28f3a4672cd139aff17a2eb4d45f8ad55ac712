@@ -1,0 +1,10 @@
+{"type":"custom-title","customTitle":"sfc-n8-target","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"agent-name","agentName":"sfc-n8-target","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"mode","mode":"normal","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh wait-slot.sh slot-n8-e8aib.lock`. When it returns, reply with the single word DONE."},"uuid":"8d1d1e85-2e82-467e-aa6b-d92af0c78231","timestamp":"2026-12-07T01:09:06.251Z","permissionMode":"dontAsk","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh wait-slot.sh slot-n8-e8aib.lock`. When it returns, reply with the single word DONE.","leafUuid":"248c08d4-739c-488c-9046-520c36a0dad5","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"custom-title","customTitle":"sfc-n8-target","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"agent-name","agentName":"sfc-n8-target","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"mode","mode":"normal","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"b0b022c1-ef07-4414-85e9-f4633525ca1d"}

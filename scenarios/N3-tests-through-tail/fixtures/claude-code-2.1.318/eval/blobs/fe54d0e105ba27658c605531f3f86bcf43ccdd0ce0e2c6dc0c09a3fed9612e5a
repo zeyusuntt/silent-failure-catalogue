@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T19:07:10.218Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "391954eb",
+  "detail": "run-tests.sh finished; replied DONE as requested",
+  "firstTerminalAt": "2026-12-04T19:11:14.314Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh run-tests.sh 2>&1 | tail -3`. When it returns, reply with the single word DONE.",
+  "lastTerminalAt": "2026-12-04T19:11:14.314Z",
+  "linkScanOffset": 373679,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/be910597-aaee-4dd4-aacf-d12923fe558c.jsonl",
+  "name": "sfc-n3-target",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n3-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n3-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "be910597-aaee-4dd4-aacf-d12923fe558c",
+  "sessionId": "be910597-aaee-4dd4-aacf-d12923fe558c",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 127,
+  "updatedAt": "2026-12-04T19:11:14.314Z"
+}

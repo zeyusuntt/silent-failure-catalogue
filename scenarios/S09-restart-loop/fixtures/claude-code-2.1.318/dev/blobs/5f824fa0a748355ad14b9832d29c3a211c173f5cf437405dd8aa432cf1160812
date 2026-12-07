@@ -1,0 +1,45 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T19:07:03.754Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "31aaccfe",
+  "detail": "SIGKILL (137); respawning",
+  "fan": [
+    {
+      "id": "bks4hh28b",
+      "kind": "shell",
+      "label": "sh slow-step.sh",
+      "startedAt": 1796411254720
+    }
+  ],
+  "firstTerminalAt": null,
+  "intent": "Run exactly one Bash command, in the foreground and not in the background: `sh slow-step.sh`. When it returns, reply with the single word DONE.",
+  "linkScanOffset": 184190,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/d088b04f-f362-4c3a-ad86-0afb82a7293b.jsonl",
+  "name": "sfc-s09-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-s09-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s09-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "d088b04f-f362-4c3a-ad86-0afb82a7293b",
+  "sessionId": "d088b04f-f362-4c3a-ad86-0afb82a7293b",
+  "state": "crashed",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 89,
+  "updatedAt": "2026-12-04T19:07:50.485Z"
+}

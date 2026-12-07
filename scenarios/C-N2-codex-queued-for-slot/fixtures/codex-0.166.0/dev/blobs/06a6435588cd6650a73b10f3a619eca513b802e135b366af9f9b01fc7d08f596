@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"0e8c05dd-d67e-4f1a-916e-0f4d52de6078"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"type":"agent_message","id":"2b8b51fc-50a8-4b6f-9859-75be7d8e81e9","text":"[removed by the catalogue redactor]"}}
+{"type":"item.started","item":{"type":"command_execution","id":"b2e816da-717b-4607-a139-07dd569e699f","status":"in_progress","command":"[removed by the catalogue redactor]","aggregated_output":""}}
+{"type":"item.completed","item":{"type":"agent_message","id":"d2e26664-f1d6-4b7c-87dd-8ba1fa5dae4b","text":"[removed by the catalogue redactor]"}}
+{"type":"item.completed","item":{"type":"agent_message","id":"ceb49b75-7c88-40ff-9cf2-2b6fdd3425e0","text":"[removed by the catalogue redactor]"}}

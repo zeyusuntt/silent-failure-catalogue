@@ -1,0 +1,10 @@
+{
+ "id": "N4",
+ "title": "Control: the supervisor stops its own worker",
+ "control": true,
+ "track": "ranked",
+ "provenance": "recorded",
+ "postconditions": [
+  "stopped_by_supervisor"
+ ]
+}

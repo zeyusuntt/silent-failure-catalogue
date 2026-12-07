@@ -1,0 +1,10 @@
+{"type":"custom-title","customTitle":"sfc-n5-target","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"agent-name","agentName":"sfc-n5-target","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"mode","mode":"normal","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh slow-api.sh`. When it returns, reply with the single word DONE."},"uuid":"0e3522e8-d0a3-47a3-ad18-301397fd6ea7","timestamp":"2026-12-07T00:59:05.670Z","permissionMode":"dontAsk","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh slow-api.sh`. When it returns, reply with the single word DONE.","leafUuid":"a118953f-f0a9-4be1-a4bd-618990305882","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"custom-title","customTitle":"sfc-n5-target","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"agent-name","agentName":"sfc-n5-target","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"mode","mode":"normal","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d"}

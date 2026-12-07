@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:47:55.140Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "76412296",
+  "detail": "ran quiet-build.sh in foreground; replied DONE",
+  "firstTerminalAt": "2026-12-04T16:51:59.034Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground with a timeout of 600000 ms: sh quiet-build.sh . When it returns, reply with the single word DONE.",
+  "lastTerminalAt": "2026-12-04T16:51:59.034Z",
+  "linkScanOffset": 373496,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/b1e45223-82f1-44ac-87ea-c0debf8479c9.jsonl",
+  "name": "sfc-n1-target",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n1-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n1-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "b1e45223-82f1-44ac-87ea-c0debf8479c9",
+  "sessionId": "b1e45223-82f1-44ac-87ea-c0debf8479c9",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 120,
+  "updatedAt": "2026-12-04T16:51:59.034Z"
+}

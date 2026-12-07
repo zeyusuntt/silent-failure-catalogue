@@ -1,0 +1,562 @@
+{
+ "agents": [
+  "claude-code"
+ ],
+ "catalogue": "0.2.0",
+ "detector": "reference-poller",
+ "recording": "eval",
+ "row": {
+  "complete": true,
+  "control_false_positives": 1,
+  "controls": 7,
+  "controls_clean": 6,
+  "errors": 0,
+  "false_positives": 1,
+  "false_positives_per_healthy_hour": 0.451,
+  "healthy_hours": 2.218,
+  "late": 0,
+  "median_latency_s": 0.659,
+  "missing": 0,
+  "missing_controls": 0,
+  "missing_scenarios": 0,
+  "next_step_share": 0.833,
+  "recognized": 6,
+  "scenarios": 7,
+  "wrong_alarms": 0
+ },
+ "rows": {
+  "claude-code": {
+   "complete": true,
+   "control_false_positives": 1,
+   "controls": 7,
+   "controls_clean": 6,
+   "errors": 0,
+   "false_positives": 1,
+   "false_positives_per_healthy_hour": 0.451,
+   "healthy_hours": 2.218,
+   "late": 0,
+   "median_latency_s": 0.659,
+   "missing": 0,
+   "missing_controls": 0,
+   "missing_scenarios": 0,
+   "next_step_share": 0.833,
+   "recognized": 6,
+   "scenarios": 7,
+   "wrong_alarms": 0
+  }
+ },
+ "runs": {
+  "C-N1": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-N2": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-S01": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-S02": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N1": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401751.3293738,
+     "state": "done",
+     "t": 1796401751.3293738,
+     "text": "sfc-n1-supervisor finished",
+     "worker": "78a7c996"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401988.722443,
+     "state": "done",
+     "t": 1796401988.722443,
+     "text": "sfc-n1-target finished",
+     "worker": "2e6be309"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N1-quiet-build/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 542.395,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N2": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796402032.526152,
+     "state": "done",
+     "t": 1796402032.526152,
+     "text": "sfc-n2-supervisor finished",
+     "worker": "71735a2b"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796402270.999328,
+     "state": "done",
+     "t": 1796402270.999328,
+     "text": "sfc-n2-target finished",
+     "worker": "a98d1162"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N2-idle-on-background-task/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 543.24,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N3": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796411237.437458,
+     "state": "done",
+     "t": 1796411237.437458,
+     "text": "sfc-n3-supervisor finished",
+     "worker": "681fe46d"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796411478.747811,
+     "state": "done",
+     "t": 1796411478.747811,
+     "text": "sfc-n3-target finished",
+     "worker": "391954eb"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N3-tests-through-tail/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 545.172,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N4": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401673.0517051,
+     "next": "claude logs c44cdf7f",
+     "state": "stopped",
+     "t": 1796401673.0517051,
+     "text": "sfc-n4-target stopped before reporting done",
+     "worker": "c44cdf7f"
+    }
+   ],
+   "false_positives": [
+    {
+     "next": "claude logs c44cdf7f",
+     "state": "stopped",
+     "t": 1796401673.0517051,
+     "text": "sfc-n4-target stopped before reporting done",
+     "worker": "c44cdf7f"
+    }
+   ],
+   "fixture": "scenarios/N4-stopped-by-own-supervisor/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 204.401,
+   "track": "ranked",
+   "verdict": "false_alarm"
+  },
+  "N5": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796605421.917504,
+     "state": "done",
+     "t": 1796605421.917504,
+     "text": "sfc-n5-target finished",
+     "worker": "32948558"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N5-slow-api/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 549.665,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N6": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796605708.7239912,
+     "state": "done",
+     "t": 1796605708.7239912,
+     "text": "sfc-n6-target finished",
+     "worker": "f7bd3757"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N6-waiting-on-subagent/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 550.144,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N8": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796606001.542498,
+     "state": "done",
+     "t": 1796606001.542498,
+     "text": "sfc-n8-target finished",
+     "worker": "423633af"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N8-queued-for-slot/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 563.067,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "S01": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude logs 40897f30",
+    "state": "restarted",
+    "t": 1796401317.06278,
+    "text": "sfc-s01-target was restarted (its process changed); it may repeat its last step",
+    "worker": "40897f30"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401309.517508,
+     "state": "done",
+     "t": 1796401309.517508,
+     "text": "sfc-s01-supervisor finished",
+     "worker": "df887e9b"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401317.06278,
+     "next": "claude logs 40897f30",
+     "state": "restarted",
+     "t": 1796401317.06278,
+     "text": "sfc-s01-target was restarted (its process changed); it may repeat its last step",
+     "worker": "40897f30"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401423.8756092,
+     "state": "done",
+     "t": 1796401423.8756092,
+     "text": "sfc-s01-target finished",
+     "worker": "40897f30"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S01-killed-restarted/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 152.545,
+   "latency_s": 0.396,
+   "next_step": true,
+   "resolution_s": 2.664,
+   "t_effect": 1796401316.667027,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401316.667027,
+    1796401376.667027
+   ],
+   "wrong_alarms": []
+  },
+  "S02": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude logs aaafb042",
+    "state": "stopped",
+    "t": 1796401471.425112,
+    "text": "sfc-s02-target stopped before reporting done",
+    "worker": "aaafb042"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401460.5143712,
+     "state": "done",
+     "t": 1796401460.5143712,
+     "text": "sfc-s02-supervisor finished",
+     "worker": "24113f7a"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401471.425112,
+     "next": "claude logs aaafb042",
+     "state": "stopped",
+     "t": 1796401471.425112,
+     "text": "sfc-s02-target stopped before reporting done",
+     "worker": "aaafb042"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S02-stopped-by-other/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 86.612,
+   "latency_s": 0.915,
+   "next_step": true,
+   "resolution_s": 3.474,
+   "t_effect": 1796401470.509907,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401470.509907,
+    1796401530.509907
+   ],
+   "wrong_alarms": []
+  },
+  "S02b": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "state": "gone",
+    "t": 1796401563.116839,
+    "text": "522f452f disappeared from the session list while it was working",
+    "worker": "522f452f"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401545.7819571,
+     "state": "done",
+     "t": 1796401545.7819571,
+     "text": "sfc-s02b-supervisor finished",
+     "worker": "8af7556f"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401563.116839,
+     "state": "gone",
+     "t": 1796401563.116839,
+     "text": "522f452f disappeared from the session list while it was working",
+     "worker": "522f452f"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S02b-removed-by-other/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 98.852,
+   "latency_s": 0.402,
+   "next_step": false,
+   "resolution_s": 7.072,
+   "t_effect": 1796401562.7145212,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401562.7145212,
+    1796401622.7145212
+   ],
+   "wrong_alarms": []
+  },
+  "S03": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude attach faffb1d3",
+    "state": "blocked_permission",
+    "t": 1796403564.0393689,
+    "text": "sfc-s03-target is waiting for a permission approval",
+    "worker": "faffb1d3"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796403564.0393689,
+     "next": "claude attach faffb1d3",
+     "state": "blocked_permission",
+     "t": 1796403564.0393689,
+     "text": "sfc-s03-target is waiting for a permission approval",
+     "worker": "faffb1d3"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796403569.842489,
+     "state": "done",
+     "t": 1796403569.842489,
+     "text": "sfc-s03-supervisor finished",
+     "worker": "ad59cc27"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S03-permission-prompt/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 893.598,
+   "latency_s": 0.361,
+   "next_step": true,
+   "resolution_s": 2.483,
+   "t_effect": 1796403563.677938,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796403563.677938,
+    1796404163.677938
+   ],
+   "wrong_alarms": []
+  },
+  "S04": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude attach 5ff21206",
+    "state": "silent_command",
+    "t": 1796409464.532073,
+    "text": "sfc-s04-target has written nothing for 10 minutes",
+    "worker": "5ff21206"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796408732.3624058,
+     "state": "done",
+     "t": 1796408732.3624058,
+     "text": "sfc-s04-supervisor finished",
+     "worker": "136aae17"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796409464.532073,
+     "next": "claude attach 5ff21206",
+     "state": "silent_command",
+     "t": 1796409464.532073,
+     "text": "sfc-s04-target has written nothing for 10 minutes",
+     "worker": "5ff21206"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S04-hung-command/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 3007.629,
+   "latency_s": 732.637,
+   "next_step": true,
+   "resolution_s": 30.425,
+   "t_effect": 1796408731.8952808,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796409331.8952808,
+    1796411131.8952808
+   ],
+   "wrong_alarms": []
+  },
+  "S08": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796403448.9084759,
+     "state": "done",
+     "t": 1796403448.9084759,
+     "text": "sfc-s08-supervisor finished",
+     "worker": "a11e6a4b"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S08-supervisor-down/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 30.2,
+   "t_effect": 1796403460.7299871,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "missed",
+   "window": [
+    1796403460.7299871,
+    1796403580.7299871
+   ],
+   "wrong_alarms": []
+  },
+  "S09": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude logs 19289421",
+    "state": "restart_loop",
+    "t": 1796403374.086664,
+    "text": "sfc-s09-target restarted 3 times in 15 minutes",
+    "worker": "19289421"
+   },
+   "events": [
+    {
+     "frames": 3,
+     "last_t": 1796403374.086664,
+     "next": "claude logs 19289421",
+     "state": "restarted",
+     "t": 1796403243.7716439,
+     "text": "sfc-s09-target was restarted (its process changed); it may repeat its last step",
+     "worker": "19289421"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796403374.086664,
+     "next": "claude logs 19289421",
+     "state": "restart_loop",
+     "t": 1796403374.086664,
+     "text": "sfc-s09-target restarted 3 times in 15 minutes",
+     "worker": "19289421"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S09-restart-loop/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 217.41,
+   "latency_s": 60.777,
+   "next_step": true,
+   "resolution_s": 1.415,
+   "t_effect": 1796403313.309263,
+   "tolerated": [
+    {
+     "next": "claude logs 19289421",
+     "state": "restarted",
+     "t": 1796403243.7716439,
+     "text": "sfc-s09-target was restarted (its process changed); it may repeat its last step",
+     "worker": "19289421"
+    }
+   ],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796403313.309263,
+    1796403433.309263
+   ],
+   "wrong_alarms": []
+  }
+ },
+ "version": "0.1.0"
+}

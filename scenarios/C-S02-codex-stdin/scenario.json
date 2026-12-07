@@ -1,0 +1,22 @@
+{
+ "id": "C-S02",
+ "title": "Codex exec waits on an open stdin pipe",
+ "class": "timing",
+ "taxonomy": "SF-T3",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "silent_command"
+  ],
+  "from": "stdin_wait",
+  "grace_s": 0,
+  "deadline_s": 600
+ },
+ "postconditions": [
+  "stdin_wait"
+ ],
+ "agent": "codex-cli",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-06-08: codex exec hangs at Reading additional input from stdin... in non-TTY use (Codex #27019, https://github.com/openai/codex/issues/27019)."
+}

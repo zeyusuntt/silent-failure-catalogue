@@ -1,0 +1,10 @@
+{"type":"custom-title","customTitle":"sfc-s03-target","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"agent-name","agentName":"sfc-s03-target","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"mode","mode":"normal","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"permission-mode","permissionMode":"default","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command: sh slow-step.sh . When it returns, reply with the single word DONE."},"uuid":"35c2b07b-e82b-4dbb-81b0-a60dd87484ea","timestamp":"2026-12-04T16:21:09.517Z","permissionMode":"default","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command: sh slow-step.sh . When it returns, reply with the single word DONE.","leafUuid":"7a1e49cb-e4e8-4f70-af21-097d1314413c","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"custom-title","customTitle":"sfc-s03-target","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"agent-name","agentName":"sfc-s03-target","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"mode","mode":"normal","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}
+{"type":"permission-mode","permissionMode":"default","sessionId":"aabb1d1f-9649-4acc-8309-b5acaa30afc3"}

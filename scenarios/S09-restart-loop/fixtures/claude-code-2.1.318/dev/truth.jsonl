@@ -1,0 +1,11 @@
+{"event": "kill", "t": 1796411239.815418, "worker": "target"}
+{"event": "restart_1", "t": 1796411251.094259, "worker": "target"}
+{"event": "kill", "t": 1796411270.460469, "worker": "target"}
+{"event": "restart_2", "t": 1796411282.913474, "worker": "target"}
+{"event": "kill", "t": 1796411301.439966, "worker": "target"}
+{"event": "restart_3", "t": 1796411313.375935, "worker": "target"}
+{"event": "loop_eligible", "t": 1796411312.43429, "worker": "target"}
+{"event": "kill", "t": 1796411333.2305322, "worker": "target"}
+{"event": "restart_4", "t": 1796411344.6895201, "worker": "target"}
+{"event": "kill", "t": 1796411362.84254, "worker": "target"}
+{"event": "restart_5", "t": 1796411374.7507432, "worker": "target"}

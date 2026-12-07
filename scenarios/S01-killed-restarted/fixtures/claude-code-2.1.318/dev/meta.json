@@ -1,0 +1,10 @@
+{
+ "attempt": 1,
+ "catalogue": "0.1.0-dev",
+ "claude_code": "2.1.318",
+ "frame_time": "capture end",
+ "frames": 31,
+ "max_tokens_per_session": 405,
+ "recorded": "20261204T005838",
+ "redactor": 2
+}

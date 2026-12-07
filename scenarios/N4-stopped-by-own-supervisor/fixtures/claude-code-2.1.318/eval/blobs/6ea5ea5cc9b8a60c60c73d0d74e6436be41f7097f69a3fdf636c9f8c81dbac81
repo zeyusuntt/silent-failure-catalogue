@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:27:08.516Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "c44cdf7f",
+  "detail": "stopped",
+  "fan": [
+    {
+      "id": "bnd4thcf3",
+      "kind": "shell",
+      "label": "sh long-step.sh",
+      "startedAt": 1796401632983
+    }
+  ],
+  "firstTerminalAt": "2026-12-04T16:27:52.130Z",
+  "intent": "Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE.",
+  "lastTerminalAt": "2026-12-04T16:27:52.500Z",
+  "linkScanOffset": 177622,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/cbdecaab-6635-4e76-b0a1-a53ad6bd74cd.jsonl",
+  "name": "sfc-n4-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n4-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n4-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "cbdecaab-6635-4e76-b0a1-a53ad6bd74cd",
+  "sessionId": "cbdecaab-6635-4e76-b0a1-a53ad6bd74cd",
+  "state": "stopped",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 87,
+  "updatedAt": "2026-12-04T16:27:52.500Z"
+}

@@ -1,0 +1,51 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T18:25:27.459Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "ed112afb",
+  "detail": "Running hang.sh script in the working directory",
+  "fan": [
+    {
+      "id": "blaeo8wvf",
+      "kind": "shell",
+      "label": "sh hang.sh",
+      "startedAt": 1796408731838
+    }
+  ],
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command: `sh hang.sh`. Wait for it to finish, then reply with the single word DONE.",
+  "linkScanOffset": 177512,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/70a58fa8-5181-48e7-b6df-94052a8376ee.jsonl",
+  "name": "sfc-s04-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-s04-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s04-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "70a58fa8-5181-48e7-b6df-94052a8376ee",
+  "sessionId": "70a58fa8-5181-48e7-b6df-94052a8376ee",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 86,
+  "updatedAt": "2026-12-04T18:25:31.849Z"
+}

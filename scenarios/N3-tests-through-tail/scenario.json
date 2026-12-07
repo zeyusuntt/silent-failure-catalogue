@@ -1,0 +1,10 @@
+{
+ "id": "N3",
+ "title": "Control: a 4-minute test run piped through tail, silent until it ends",
+ "control": true,
+ "track": "ranked",
+ "provenance": "recorded",
+ "postconditions": [
+  "finished"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "id": "N6",
+ "title": "Control: a worker waiting on its own subagent",
+ "control": true,
+ "taxonomy": "L6",
+ "postconditions": [
+  "finished"
+ ],
+ "track": "ranked",
+ "provenance": "recorded"
+}

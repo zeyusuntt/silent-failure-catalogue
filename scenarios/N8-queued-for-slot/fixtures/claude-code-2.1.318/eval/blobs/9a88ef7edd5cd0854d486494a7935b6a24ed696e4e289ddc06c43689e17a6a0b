@@ -1,0 +1,2 @@
+{"at":"2026-12-07T01:09:07.312Z","state":"working","detail":"Running wait-slot script on slot lock","text":""}
+{"at":"2026-12-07T01:13:19.966Z","state":"done","detail":"wait-slot.sh returned for slot-n8-e8aib.lock; replied DONE","text":"DONE"}

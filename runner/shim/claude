@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Stand-in for the `claude` CLI during replay (SPEC.md section 4).
+
+Prints the output the recorder captured for this exact command in the current frame. Any other
+command, including anything that would change state, exits 127. The table lives in
+$SFC_SHIM_DATA/commands.json, written by the runner for each frame:
+{"claude agents --json --all": {"stdout": "...", "exit": 0}}.
+"""
+
+import json
+import os
+import sys
+
+key = " ".join(["claude"] + sys.argv[1:])
+try:
+    with open(os.path.join(os.environ["SFC_SHIM_DATA"], "commands.json"), encoding="utf-8") as f:
+        table = json.load(f)
+except (KeyError, OSError, ValueError):
+    table = {}
+entry = table.get(key)
+if not isinstance(entry, dict):
+    sys.stderr.write("sfc replay: no recorded output for: %s\n" % key)
+    sys.exit(127)
+sys.stdout.write(entry.get("stdout", ""))
+sys.exit(int(entry.get("exit", 0)))

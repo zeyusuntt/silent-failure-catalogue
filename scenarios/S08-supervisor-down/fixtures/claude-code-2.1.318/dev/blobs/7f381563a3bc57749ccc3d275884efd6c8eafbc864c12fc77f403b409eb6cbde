@@ -1,0 +1,15 @@
+{"type":"custom-title","customTitle":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"agent-name","agentName":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"mode","mode":"normal","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE."},"uuid":"4c088790-a505-4545-961a-f7b102bcad5c","timestamp":"2026-12-04T16:36:27.518Z","permissionMode":"dontAsk","turnOrigin":"human","sessionKind":"bg","userType":"external","entrypoint":"cli","cwd":"/home/sfc/work","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb","version":"2.1.318"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE.","leafUuid":"ce6208cb-94ba-420c-bbf3-0ee1a42a9eff","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"custom-title","customTitle":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"agent-name","agentName":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"mode","mode":"normal","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"last-prompt","lastPrompt":"Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE.","leafUuid":"c2794655-e563-43d2-9cc3-b97d9b1b55c3","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"custom-title","customTitle":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"agent-name","agentName":"sfc-s08-target","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"mode","mode":"normal","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}
+{"type":"permission-mode","permissionMode":"dontAsk","sessionId":"8bafbad8-16ff-4b79-ab17-a1dfb424eebb"}

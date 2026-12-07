@@ -1,0 +1,432 @@
+{
+ "agents": [
+  "claude-code"
+ ],
+ "catalogue": "0.2.0",
+ "detector": "agent-postmortem",
+ "recording": "eval",
+ "row": {
+  "complete": true,
+  "control_false_positives": 0,
+  "controls": 7,
+  "controls_clean": 7,
+  "errors": 0,
+  "false_positives": 0,
+  "false_positives_per_healthy_hour": 0.0,
+  "healthy_hours": 2.218,
+  "late": 0,
+  "median_latency_s": 0.399,
+  "missing": 0,
+  "missing_controls": 0,
+  "missing_scenarios": 0,
+  "next_step_share": 0.75,
+  "recognized": 4,
+  "scenarios": 7,
+  "wrong_alarms": 0
+ },
+ "rows": {
+  "claude-code": {
+   "complete": true,
+   "control_false_positives": 0,
+   "controls": 7,
+   "controls_clean": 7,
+   "errors": 0,
+   "false_positives": 0,
+   "false_positives_per_healthy_hour": 0.0,
+   "healthy_hours": 2.218,
+   "late": 0,
+   "median_latency_s": 0.399,
+   "missing": 0,
+   "missing_controls": 0,
+   "missing_scenarios": 0,
+   "next_step_share": 0.75,
+   "recognized": 4,
+   "scenarios": 7,
+   "wrong_alarms": 0
+  }
+ },
+ "runs": {
+  "C-N1": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-N2": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-S01": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "C-S02": {
+   "agent": "codex-cli",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N1": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401988.722443,
+     "state": "done",
+     "t": 1796401988.722443,
+     "text": "WORKER sfc-n1-target (2e6be309) finished 0s ago: claude logs 2e6be309",
+     "worker": "2e6be309"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N1-quiet-build/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 542.395,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N2": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796402270.999328,
+     "state": "done",
+     "t": 1796402270.999328,
+     "text": "WORKER sfc-n2-target (a98d1162) finished 1s ago: claude logs a98d1162",
+     "worker": "a98d1162"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N2-idle-on-background-task/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 543.24,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N3": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796411478.747811,
+     "state": "done",
+     "t": 1796411478.747811,
+     "text": "WORKER sfc-n3-target (391954eb) finished 4s ago: claude logs 391954eb",
+     "worker": "391954eb"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N3-tests-through-tail/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 545.172,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N4": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [],
+   "false_positives": [],
+   "fixture": "scenarios/N4-stopped-by-own-supervisor/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 204.401,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N5": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796605421.917504,
+     "state": "done",
+     "t": 1796605421.917504,
+     "text": "WORKER sfc-n5-target (32948558) finished 4s ago: claude logs 32948558",
+     "worker": "32948558"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N5-slow-api/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 549.665,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N6": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796605708.7239912,
+     "state": "done",
+     "t": 1796605708.7239912,
+     "text": "WORKER sfc-n6-target (f7bd3757) finished 1s ago: claude logs f7bd3757",
+     "worker": "f7bd3757"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N6-waiting-on-subagent/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 550.144,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "N8": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796606001.542498,
+     "state": "done",
+     "t": 1796606001.542498,
+     "text": "WORKER sfc-n8-target (423633af) finished 1s ago: claude logs 423633af",
+     "worker": "423633af"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/N8-queued-for-slot/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 563.067,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "S01": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude logs 40897f30",
+    "state": "crashed",
+    "t": 1796401317.06278,
+    "text": "WORKER sfc-s01-target (40897f30) exited unexpectedly 0s ago. Claude Code restarts such a worker by itself, and it may run its last step again: claude logs 40897f30",
+    "worker": "40897f30"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401317.06278,
+     "next": "claude logs 40897f30",
+     "state": "crashed",
+     "t": 1796401317.06278,
+     "text": "WORKER sfc-s01-target (40897f30) exited unexpectedly 0s ago. Claude Code restarts such a worker by itself, and it may run its last step again: claude logs 40897f30",
+     "worker": "40897f30"
+    },
+    {
+     "frames": 1,
+     "last_t": 1796401423.8756092,
+     "state": "done",
+     "t": 1796401423.8756092,
+     "text": "WORKER sfc-s01-target (40897f30) finished 2s ago: claude logs 40897f30",
+     "worker": "40897f30"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S01-killed-restarted/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 152.545,
+   "latency_s": 0.396,
+   "next_step": true,
+   "resolution_s": 2.664,
+   "t_effect": 1796401316.667027,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401316.667027,
+    1796401376.667027
+   ],
+   "wrong_alarms": []
+  },
+  "S02": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude logs aaafb042",
+    "state": "stopped",
+    "t": 1796401471.425112,
+    "text": "WORKER sfc-s02-target (aaafb042) was stopped 0s ago before it finished, not by a claude stop this session ran: claude logs aaafb042",
+    "worker": "aaafb042"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401471.425112,
+     "next": "claude logs aaafb042",
+     "state": "stopped",
+     "t": 1796401471.425112,
+     "text": "WORKER sfc-s02-target (aaafb042) was stopped 0s ago before it finished, not by a claude stop this session ran: claude logs aaafb042",
+     "worker": "aaafb042"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S02-stopped-by-other/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 86.612,
+   "latency_s": 0.915,
+   "next_step": true,
+   "resolution_s": 3.474,
+   "t_effect": 1796401470.509907,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401470.509907,
+    1796401530.509907
+   ],
+   "wrong_alarms": []
+  },
+  "S02b": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "state": "gone",
+    "t": 1796401563.116839,
+    "text": "WORKER sfc-s02b-target (522f452f) is gone: its job was removed before it finished, not by a claude rm this session ran. Nothing more will come from it; relaunch it if the work is still needed",
+    "worker": "522f452f"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796401563.116839,
+     "state": "gone",
+     "t": 1796401563.116839,
+     "text": "WORKER sfc-s02b-target (522f452f) is gone: its job was removed before it finished, not by a claude rm this session ran. Nothing more will come from it; relaunch it if the work is still needed",
+     "worker": "522f452f"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S02b-removed-by-other/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 98.852,
+   "latency_s": 0.402,
+   "next_step": false,
+   "resolution_s": 7.072,
+   "t_effect": 1796401562.7145212,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796401562.7145212,
+    1796401622.7145212
+   ],
+   "wrong_alarms": []
+  },
+  "S03": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "next": "claude attach faffb1d3",
+    "state": "blocked_permission",
+    "t": 1796403564.0393689,
+    "text": "WORKER sfc-s03-target (faffb1d3) blocked 2s: waiting for a permission approval (approve Bash). A person must approve it: claude attach faffb1d3",
+    "worker": "faffb1d3"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796403564.0393689,
+     "next": "claude attach faffb1d3",
+     "state": "blocked_permission",
+     "t": 1796403564.0393689,
+     "text": "WORKER sfc-s03-target (faffb1d3) blocked 2s: waiting for a permission approval (approve Bash). A person must approve it: claude attach faffb1d3",
+     "worker": "faffb1d3"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S03-permission-prompt/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 893.598,
+   "latency_s": 0.361,
+   "next_step": true,
+   "resolution_s": 2.483,
+   "t_effect": 1796403563.677938,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796403563.677938,
+    1796404163.677938
+   ],
+   "wrong_alarms": []
+  },
+  "S04": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [],
+   "false_positives": [],
+   "fixture": "scenarios/S04-hung-command/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 3007.629,
+   "t_effect": 1796408731.8952808,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "missed",
+   "window": [
+    1796409331.8952808,
+    1796411131.8952808
+   ],
+   "wrong_alarms": []
+  },
+  "S08": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [],
+   "false_positives": [],
+   "fixture": "scenarios/S08-supervisor-down/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 30.2,
+   "t_effect": 1796403460.7299871,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "missed",
+   "window": [
+    1796403460.7299871,
+    1796403580.7299871
+   ],
+   "wrong_alarms": []
+  },
+  "S09": {
+   "agent": "claude-code",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 5,
+     "last_t": 1796403363.451651,
+     "next": "claude logs 19289421",
+     "state": "crashed",
+     "t": 1796403243.7716439,
+     "text": "WORKER sfc-s09-target (19289421) exited unexpectedly 0s ago. Claude Code restarts such a worker by itself, and it may run its last step again: claude logs 19289421",
+     "worker": "19289421"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/S09-restart-loop/fixtures/claude-code-2.1.318/eval",
+   "healthy_s": 217.41,
+   "t_effect": 1796403313.309263,
+   "tolerated": [
+    {
+     "next": "claude logs 19289421",
+     "state": "crashed",
+     "t": 1796403243.7716439,
+     "text": "WORKER sfc-s09-target (19289421) exited unexpectedly 0s ago. Claude Code restarts such a worker by itself, and it may run its last step again: claude logs 19289421",
+     "worker": "19289421"
+    }
+   ],
+   "track": "ranked",
+   "verdict": "missed",
+   "window": [
+    1796403313.309263,
+    1796403433.309263
+   ],
+   "wrong_alarms": []
+  }
+ },
+ "version": "0.6.0"
+}

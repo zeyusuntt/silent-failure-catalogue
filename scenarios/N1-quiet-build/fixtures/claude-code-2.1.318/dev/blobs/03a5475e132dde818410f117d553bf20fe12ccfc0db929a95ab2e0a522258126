@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:47:55.140Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "76412296",
+  "detail": "Running quiet-build.sh in the foreground",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground with a timeout of 600000 ms: sh quiet-build.sh . When it returns, reply with the single word DONE.",
+  "linkScanOffset": 177634,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/b1e45223-82f1-44ac-87ea-c0debf8479c9.jsonl",
+  "name": "sfc-n1-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n1-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n1-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "b1e45223-82f1-44ac-87ea-c0debf8479c9",
+  "sessionId": "b1e45223-82f1-44ac-87ea-c0debf8479c9",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 115,
+  "updatedAt": "2026-12-04T16:47:56.587Z"
+}

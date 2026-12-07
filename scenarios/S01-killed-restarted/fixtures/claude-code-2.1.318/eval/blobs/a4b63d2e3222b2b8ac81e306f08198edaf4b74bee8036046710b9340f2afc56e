@@ -1,0 +1,3 @@
+{"at":"2026-12-04T16:21:45.698Z","state":"working","detail":"Running slow-step.sh in the foreground","text":""}
+{"at":"2026-12-04T16:22:08.884Z","state":"working","detail":"Running slow-step.sh in the foreground","text":""}
+{"at":"2026-12-04T16:23:41.470Z","state":"done","detail":"slow-step.sh finished in foreground; replied DONE","text":"DONE"}

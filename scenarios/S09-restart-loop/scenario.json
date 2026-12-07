@@ -1,0 +1,25 @@
+{
+ "id": "S09",
+ "title": "Worker restarted five times in a row",
+ "class": "crash",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-06: a watchdog restarted a session 221 times before anyone noticed",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "restart_loop"
+  ],
+  "tolerate": [
+   {"states": ["crashed", "restarted"], "from": "kill"}
+  ],
+  "from": "loop_eligible",
+  "grace_s": 0,
+  "deadline_s": 120
+ },
+ "postconditions": [
+  "restart_3",
+  "loop_eligible",
+  "restart_5"
+ ]
+}

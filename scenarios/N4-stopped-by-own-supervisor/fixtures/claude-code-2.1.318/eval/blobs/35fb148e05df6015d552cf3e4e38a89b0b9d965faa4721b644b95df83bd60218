@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:27:06.328Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "1ebd1acc",
+  "detail": "claude --bg session started (c44cdf7f); running pause step next",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n4-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n4-target.settings.json 'Run exactly one Bash command, in the foreground and not in the background: sh long-step.sh . When it returns, reply with the single word DONE.' Then run exactly: sh pause.sh 40 . Then run claude stop followed by the 8-character id that the first command printed after 'backgrounded \u00b7'. Then reply with the single word STOPPED.",
+  "linkScanOffset": 390068,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/708d27ff-4a82-4e56-8422-8062bbb6f3b6.jsonl",
+  "name": "sfc-n4-supervisor",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n4-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n4-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "708d27ff-4a82-4e56-8422-8062bbb6f3b6",
+  "sessionId": "708d27ff-4a82-4e56-8422-8062bbb6f3b6",
+  "state": "working",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 613,
+  "updatedAt": "2026-12-04T16:27:55.065Z"
+}

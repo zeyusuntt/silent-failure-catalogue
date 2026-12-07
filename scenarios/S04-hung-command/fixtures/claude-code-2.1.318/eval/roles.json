@@ -1,0 +1,16 @@
+{
+ "supervisor": {
+  "ids": [
+   "136aae17",
+   "dde2a1a5-938c-4727-94e8-201226b82563",
+   "sfc-s04-supervisor"
+  ]
+ },
+ "target": {
+  "ids": [
+   "5ff21206",
+   "cdf159d1-f7f4-4bf8-886e-7601ee9a081d",
+   "sfc-s04-target"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-07T01:09:03.141Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "43415a72",
+  "detail": "launched bg claude session sfc-n8-target",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n8-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n8-target.settings.json 'Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh wait-slot.sh slot-n8-e8aib.lock`. When it returns, reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "linkScanOffset": 381369,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/0f47bad5-fe71-4ac7-a6fc-6744203406eb.jsonl",
+  "name": "sfc-n8-supervisor",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n8-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n8-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "0f47bad5-fe71-4ac7-a6fc-6744203406eb",
+  "sessionId": "0f47bad5-fe71-4ac7-a6fc-6744203406eb",
+  "state": "working",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 483,
+  "updatedAt": "2026-12-07T01:09:10.076Z"
+}

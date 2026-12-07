@@ -1,0 +1,53 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T18:25:28.067Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "5ff21206",
+  "detail": "sh hang.sh moved to background; waiting for completion notice",
+  "fan": [
+    {
+      "id": "b5e5p7h8v",
+      "kind": "shell",
+      "label": "sh hang.sh",
+      "startedAt": 1796408732534
+    }
+  ],
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [
+      "local_bash"
+    ],
+    "queued": 0,
+    "tasks": 1
+  },
+  "intent": "Run exactly one Bash command: `sh hang.sh`. Wait for it to finish, then reply with the single word DONE.",
+  "linkScanOffset": 373652,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/cdf159d1-f7f4-4bf8-886e-7601ee9a081d.jsonl",
+  "name": "sfc-s04-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-s04-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s04-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "cdf159d1-f7f4-4bf8-886e-7601ee9a081d",
+  "sessionId": "cdf159d1-f7f4-4bf8-886e-7601ee9a081d",
+  "state": "working",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 419,
+  "updatedAt": "2026-12-04T18:27:33.186Z"
+}

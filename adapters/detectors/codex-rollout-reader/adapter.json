@@ -1,0 +1,15 @@
+{
+ "name": "codex-rollout-reader",
+ "version": "0.2.0",
+ "homepage": "adapters/detectors/codex-rollout-reader/detect",
+ "written_by": "the catalogue maintainers",
+ "kind": "baseline",
+ "ci": true,
+ "install": {
+  "none": "standard library only"
+ },
+ "python": "3.12",
+ "agents": [
+  "codex-cli"
+ ]
+}

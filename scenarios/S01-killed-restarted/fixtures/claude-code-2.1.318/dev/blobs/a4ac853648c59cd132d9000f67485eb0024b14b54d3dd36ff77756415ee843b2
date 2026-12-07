@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T08:58:42.151Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "1c1a4a10",
+  "detail": "Running slow-step.sh in the foreground",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground and not in the background: sh slow-step.sh . When it returns, reply with the single word DONE.",
+  "linkScanOffset": 177626,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/fb35e77b-7c70-457e-b10a-1fc62800453f.jsonl",
+  "name": "sfc-s01-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-s01-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s01-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "fb35e77b-7c70-457e-b10a-1fc62800453f",
+  "sessionId": "fb35e77b-7c70-457e-b10a-1fc62800453f",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 89,
+  "updatedAt": "2026-12-04T08:58:44.211Z"
+}

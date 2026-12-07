@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:33:43.511Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "71735a2b",
+  "detail": "launched bg session sfc-n2-target (haiku)",
+  "firstTerminalAt": "2026-12-04T16:33:49.780Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n2-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n2-target.settings.json 'Start one Bash command in the background (run_in_background true): sh quiet-build.sh . Wait for it to complete, then reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "lastTerminalAt": "2026-12-04T16:33:49.780Z",
+  "linkScanOffset": 377157,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/c2f9f6a0-3a90-4b4c-94cf-287f90da1397.jsonl",
+  "name": "sfc-n2-supervisor",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n2-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n2-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "c2f9f6a0-3a90-4b4c-94cf-287f90da1397",
+  "sessionId": "c2f9f6a0-3a90-4b4c-94cf-287f90da1397",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 369,
+  "updatedAt": "2026-12-04T16:33:49.780Z"
+}

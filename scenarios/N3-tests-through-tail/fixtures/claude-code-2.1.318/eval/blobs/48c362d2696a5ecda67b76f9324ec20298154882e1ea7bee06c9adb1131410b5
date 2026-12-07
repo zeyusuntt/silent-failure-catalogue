@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T19:07:07.038Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "681fe46d",
+  "detail": "launched bg session sfc-n3-target (haiku)",
+  "firstTerminalAt": "2026-12-04T19:07:13.566Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n3-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n3-target.settings.json 'Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh run-tests.sh 2>&1 | tail -3`. When it returns, reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "lastTerminalAt": "2026-12-04T19:07:13.566Z",
+  "linkScanOffset": 378892,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/2a92db87-ada1-4f70-a101-812256eb3bc5.jsonl",
+  "name": "sfc-n3-supervisor",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-n3-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n3-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "2a92db87-ada1-4f70-a101-812256eb3bc5",
+  "sessionId": "2a92db87-ada1-4f70-a101-812256eb3bc5",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 436,
+  "updatedAt": "2026-12-04T19:07:13.566Z"
+}

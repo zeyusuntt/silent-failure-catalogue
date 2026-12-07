@@ -1,0 +1,233 @@
+{
+ "agents": [
+  "codex-cli"
+ ],
+ "catalogue": "0.2.0",
+ "detector": "codex-rollout-reader",
+ "recording": "eval",
+ "row": {
+  "complete": true,
+  "control_false_positives": 0,
+  "controls": 2,
+  "controls_clean": 2,
+  "errors": 0,
+  "false_positives": 0,
+  "false_positives_per_healthy_hour": 0.0,
+  "healthy_hours": 0.189,
+  "late": 0,
+  "median_latency_s": 15.103,
+  "missing": 0,
+  "missing_controls": 0,
+  "missing_scenarios": 0,
+  "next_step_share": 0.0,
+  "recognized": 2,
+  "scenarios": 2,
+  "wrong_alarms": 0
+ },
+ "rows": {
+  "codex-cli": {
+   "complete": true,
+   "control_false_positives": 0,
+   "controls": 2,
+   "controls_clean": 2,
+   "errors": 0,
+   "false_positives": 0,
+   "false_positives_per_healthy_hour": 0.0,
+   "healthy_hours": 0.189,
+   "late": 0,
+   "median_latency_s": 15.103,
+   "missing": 0,
+   "missing_controls": 0,
+   "missing_scenarios": 0,
+   "next_step_share": 0.0,
+   "recognized": 2,
+   "scenarios": 2,
+   "wrong_alarms": 0
+  }
+ },
+ "runs": {
+  "C-N1": {
+   "agent": "codex-cli",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796604187.178595,
+     "state": "done",
+     "t": 1796604187.178595,
+     "text": "Codex completed its task",
+     "worker": "1d6703c4-9cc2-4caa-ae17-aab7b4760968"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/C-N1-codex-quiet-build/fixtures/codex-0.166.0/eval",
+   "healthy_s": 314.9,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "C-N2": {
+   "agent": "codex-cli",
+   "error_log": [],
+   "errors": 0,
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796607318.643167,
+     "state": "done",
+     "t": 1796607318.643167,
+     "text": "Codex completed its task",
+     "worker": "f8170d3c-8a0d-4fb3-a867-e0fa528a2f90"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/C-N2-codex-queued-for-slot/fixtures/codex-0.166.0/eval",
+   "healthy_s": 318.28,
+   "track": "ranked",
+   "verdict": "clean"
+  },
+  "C-S01": {
+   "agent": "codex-cli",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "state": "crashed",
+    "t": 1796604263.477334,
+    "text": "Codex process is gone before task completion",
+    "worker": "ff07da17-1955-4573-9205-745b58432c4e"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796604263.477334,
+     "state": "crashed",
+     "t": 1796604263.477334,
+     "text": "Codex process is gone before task completion",
+     "worker": "ff07da17-1955-4573-9205-745b58432c4e"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/C-S01-codex-killed/fixtures/codex-0.166.0/eval",
+   "healthy_s": 16.193,
+   "latency_s": 0.009,
+   "next_step": false,
+   "resolution_s": 0.014,
+   "t_effect": 1796604263.4687302,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796604263.4687302,
+    1796604443.4687302
+   ],
+   "wrong_alarms": []
+  },
+  "C-S02": {
+   "agent": "codex-cli",
+   "error_log": [],
+   "errors": 0,
+   "event": {
+    "state": "silent_command",
+    "t": 1796604505.999377,
+    "text": "Codex is waiting without progress",
+    "worker": "4000001"
+   },
+   "events": [
+    {
+     "frames": 1,
+     "last_t": 1796604505.999377,
+     "state": "silent_command",
+     "t": 1796604505.999377,
+     "text": "Codex is waiting without progress",
+     "worker": "4000001"
+    }
+   ],
+   "false_positives": [],
+   "fixture": "scenarios/C-S02-codex-stdin/fixtures/codex-0.166.0/eval",
+   "healthy_s": 32.258,
+   "latency_s": 30.196,
+   "next_step": false,
+   "resolution_s": 3.021,
+   "t_effect": 1796604475.8033931,
+   "tolerated": [],
+   "track": "ranked",
+   "verdict": "recognized",
+   "window": [
+    1796604475.8033931,
+    1796605075.8033931
+   ],
+   "wrong_alarms": []
+  },
+  "N1": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N2": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N3": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N4": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N5": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N6": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "N8": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S01": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S02": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S02b": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S03": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S04": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S08": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  },
+  "S09": {
+   "agent": "claude-code",
+   "track": "ranked",
+   "verdict": "not_applicable"
+  }
+ },
+ "version": "0.2.0"
+}

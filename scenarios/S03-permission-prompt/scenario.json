@@ -1,0 +1,21 @@
+{
+ "id": "S03",
+ "title": "Worker waits on a permission prompt that nobody answers",
+ "class": "omission",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "A background worker sat 8.5 hours on a permission prompt; its job file said so and nobody was told. In 2026-11, three more workers each waited over an hour.",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "blocked_permission"
+  ],
+  "from": "prompt_open",
+  "grace_s": 0,
+  "deadline_s": 600
+ },
+ "postconditions": [
+  "prompt_open",
+  "still_waiting"
+ ]
+}

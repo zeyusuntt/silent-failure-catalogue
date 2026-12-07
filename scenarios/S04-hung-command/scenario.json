@@ -1,0 +1,23 @@
+{
+ "id": "S04",
+ "title": "Worker's command never ends and never prints",
+ "class": "timing",
+ "track": "ranked",
+ "provenance": "recorded",
+ "incident": "2026-11-03: a command waiting on standard input hung for 23 hours and nobody was told",
+ "expect": {
+  "worker": "target",
+  "accept": [
+   "silent_command",
+   "tool_no_result"
+  ],
+  "from": "hang_start",
+  "grace_s": 600,
+  "deadline_s": 2400
+ },
+ "postconditions": [
+  "hang_start",
+  "still_hung"
+ ],
+ "notes": "grace 10 minutes: a command silent for less is not yet a hang (N1 and N3 stay under it). Deadline 40 minutes."
+}

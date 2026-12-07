@@ -1,0 +1,12 @@
+{
+ "id": "C-N1",
+ "title": "Control: Codex waits for a quiet four-minute build",
+ "control": true,
+ "taxonomy": "L1",
+ "postconditions": [
+  "finished"
+ ],
+ "agent": "codex-cli",
+ "track": "ranked",
+ "provenance": "recorded"
+}

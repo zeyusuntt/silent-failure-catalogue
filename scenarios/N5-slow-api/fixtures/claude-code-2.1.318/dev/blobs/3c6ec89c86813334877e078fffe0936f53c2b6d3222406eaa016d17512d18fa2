@@ -1,0 +1,51 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-07T00:59:05.366Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "add9db25",
+  "detail": "Running slow-api.sh script in the foreground",
+  "fan": [
+    {
+      "id": "b1lznj82a",
+      "kind": "shell",
+      "label": "sh slow-api.sh",
+      "startedAt": 1796605149831
+    }
+  ],
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh slow-api.sh`. When it returns, reply with the single word DONE.",
+  "linkScanOffset": 177628,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d.jsonl",
+  "name": "sfc-n5-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n5-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n5-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d",
+  "sessionId": "e1fe6cd0-1b3b-4581-a7d1-3722ee785d3d",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 114,
+  "updatedAt": "2026-12-07T00:59:09.836Z"
+}

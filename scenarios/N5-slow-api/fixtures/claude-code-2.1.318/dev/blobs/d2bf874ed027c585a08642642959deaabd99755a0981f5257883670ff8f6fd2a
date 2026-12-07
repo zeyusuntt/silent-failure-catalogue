@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-07T00:59:03.305Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "03172ff8",
+  "detail": "Launching background claude session with target prompt",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-n5-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-n5-target.settings.json 'Run exactly one Bash command, in the foreground with a timeout of 600000 ms: `sh slow-api.sh`. When it returns, reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "linkScanOffset": 178365,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/1e56f331-7cad-450b-bf4a-032309e7c2ae.jsonl",
+  "name": "sfc-n5-supervisor",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n5-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n5-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "1e56f331-7cad-450b-bf4a-032309e7c2ae",
+  "sessionId": "1e56f331-7cad-450b-bf4a-032309e7c2ae",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 224,
+  "updatedAt": "2026-12-07T00:59:05.221Z"
+}

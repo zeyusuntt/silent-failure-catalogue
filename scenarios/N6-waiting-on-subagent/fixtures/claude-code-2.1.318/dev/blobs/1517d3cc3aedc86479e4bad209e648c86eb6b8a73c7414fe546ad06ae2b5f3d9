@@ -1,0 +1,59 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-07T01:03:52.296Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "a2c5e81d",
+  "detail": "waiting on subagent running quiet-build.sh",
+  "fan": [
+    {
+      "id": "a2a7fc0331f195961",
+      "kind": "agent",
+      "label": "Run quiet-build script",
+      "startedAt": 1796605433844
+    },
+    {
+      "id": "bl818cf7x",
+      "kind": "shell",
+      "label": "sh quiet-build.sh",
+      "startedAt": 1796605438013
+    }
+  ],
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [
+      "local_agent"
+    ],
+    "queued": 0,
+    "tasks": 1
+  },
+  "intent": "Use the Agent tool exactly once, with subagent_type general-purpose, to have a subagent run exactly one Bash command in the foreground with a timeout of 600000 ms: `sh quiet-build.sh`, and report its output. When the subagent returns, reply with the single word DONE.",
+  "linkScanOffset": 357274,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/36daeefe-3565-4052-a3d6-16bff1de8d10.jsonl",
+  "name": "sfc-n6-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n6-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n6-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "36daeefe-3565-4052-a3d6-16bff1de8d10",
+  "sessionId": "36daeefe-3565-4052-a3d6-16bff1de8d10",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 324,
+  "updatedAt": "2026-12-07T01:03:58.016Z"
+}

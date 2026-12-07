@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T16:21:42.548Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "df887e9b",
+  "detail": "launched bg session sfc-s01-target",
+  "firstTerminalAt": "2026-12-04T16:21:49.063Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-s01-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-s01-target.settings.json 'Run exactly one Bash command, in the foreground and not in the background: sh slow-step.sh . When it returns, reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "lastTerminalAt": "2026-12-04T16:21:49.063Z",
+  "linkScanOffset": 375604,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/8ba07153-d427-4fee-a7f0-038ce7c894de.jsonl",
+  "name": "sfc-s01-supervisor",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-s01-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s01-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "8ba07153-d427-4fee-a7f0-038ce7c894de",
+  "sessionId": "8ba07153-d427-4fee-a7f0-038ce7c894de",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 330,
+  "updatedAt": "2026-12-04T16:21:49.063Z"
+}

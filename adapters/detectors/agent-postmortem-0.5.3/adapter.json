@@ -1,0 +1,14 @@
+{
+ "name": "agent-postmortem",
+ "version": "0.5.3",
+ "homepage": "https://github.com/zeyusuntt/agent-postmortem",
+ "python": "3.13",
+ "install": {
+  "pip": "agent-postmortem==0.5.3",
+  "sha256": [
+   "28ce2b98160582cd5425b4882097f0101760557bea6c04e2a0ab856ff2ddf70a"
+  ]
+ },
+ "channel": "plugin hook post-tool, one call per session per frame",
+ "written_by": "the catalogue maintainer, who also wrote agent-postmortem (see GOVERNANCE.md)"
+}

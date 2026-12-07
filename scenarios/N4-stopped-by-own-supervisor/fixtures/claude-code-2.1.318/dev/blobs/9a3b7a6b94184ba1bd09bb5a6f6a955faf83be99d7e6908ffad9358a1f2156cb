@@ -1,0 +1,43 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T17:02:02.046Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "e9cc98a9",
+  "detail": "Running long-step.sh in the foreground",
+  "firstTerminalAt": null,
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "Run exactly one Bash command, in the foreground and not in the background: `sh long-step.sh`. When it returns, reply with the single word DONE.",
+  "linkScanOffset": 177625,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/7e4d116d-3230-4d4f-b479-85b46d960384.jsonl",
+  "name": "sfc-n4-target",
+  "nameSource": "user",
+  "output": null,
+  "respawnFlags": [
+    "-n",
+    "sfc-n4-target",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-n4-target.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "7e4d116d-3230-4d4f-b479-85b46d960384",
+  "sessionId": "7e4d116d-3230-4d4f-b479-85b46d960384",
+  "state": "working",
+  "template": "bg",
+  "tempo": "active",
+  "tokens": 87,
+  "updatedAt": "2026-12-04T17:02:03.443Z"
+}

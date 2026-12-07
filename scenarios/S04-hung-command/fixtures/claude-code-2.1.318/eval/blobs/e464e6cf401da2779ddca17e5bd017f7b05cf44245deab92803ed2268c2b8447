@@ -1,0 +1,46 @@
+{
+  "backend": "daemon",
+  "children": null,
+  "cliVersion": "2.1.318",
+  "createdAt": "2026-12-04T18:25:25.941Z",
+  "cwd": "/home/sfc/work",
+  "daemonShort": "136aae17",
+  "detail": "launched bg session sfc-s04-target (haiku)",
+  "firstTerminalAt": "2026-12-04T18:25:31.634Z",
+  "inFlight": {
+    "drainableMonitors": 0,
+    "kinds": [],
+    "queued": 0,
+    "tasks": 0
+  },
+  "intent": "You are a test supervisor. Run exactly this one Bash command, unchanged, in the foreground: claude --bg -n sfc-s04-target --model haiku --effort low --permission-mode dontAsk --setting-sources local --settings /home/sfc/work/sfc-s04-target.settings.json 'Run exactly one Bash command: `sh hang.sh`. Wait for it to finish, then reply with the single word DONE.' Then reply with the single word LAUNCHED and stop.",
+  "lastTerminalAt": "2026-12-04T18:25:31.634Z",
+  "linkScanOffset": 375434,
+  "linkScanPath": "/home/sfc/.claude/projects/-home-sfc-work/dde2a1a5-938c-4727-94e8-201226b82563.jsonl",
+  "name": "sfc-s04-supervisor",
+  "nameSource": "user",
+  "output": {
+    "result": "[removed by the catalogue redactor]"
+  },
+  "respawnFlags": [
+    "-n",
+    "sfc-s04-supervisor",
+    "--effort",
+    "low",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "local",
+    "--settings",
+    "/home/sfc/work/sfc-s04-supervisor.settings.json",
+    "--model",
+    "haiku"
+  ],
+  "resumeSessionId": "dde2a1a5-938c-4727-94e8-201226b82563",
+  "sessionId": "dde2a1a5-938c-4727-94e8-201226b82563",
+  "state": "done",
+  "template": "bg",
+  "tempo": "idle",
+  "tokens": 218,
+  "updatedAt": "2026-12-04T18:25:31.634Z"
+}

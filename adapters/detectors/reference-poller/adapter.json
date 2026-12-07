@@ -1,0 +1,8 @@
+{
+ "name": "reference-poller",
+ "version": "0.1.0",
+ "homepage": "adapters/detectors/reference-poller/detect",
+ "install": "none: standard library only",
+ "kind": "baseline",
+ "written_by": "the catalogue maintainers"
+}
