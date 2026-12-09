@@ -18,7 +18,17 @@ jobs:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v3
       - name: Install bubblewrap (isolates each detector call)
-        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 lets AppArmor restrict unprivileged user namespaces, so bubblewrap cannot set
+          # up the sandbox (actions/runner-images#10443). This profile lifts the restriction for bwrap
+          # and the detector it starts; the rest of the runner stays restricted.
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' \
+            | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap
+          # Stop here, with bubblewrap's own message, if it still cannot isolate a call.
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-net --die-with-parent true
       - name: Checks (tests, layout, privacy, frozen bundle, determinism)
         run: python3 runner/ci_checks.py
       - name: Score every CI adapter in isolation
